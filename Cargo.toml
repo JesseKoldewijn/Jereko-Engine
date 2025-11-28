@@ -1,0 +1,73 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/je-engine",
+    "crates/je-editor",
+    "crates/je-cli",
+    "examples/demo-game",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+authors = ["Jesse"]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/jesse/je-game-engine"
+description = "A cross-platform game engine with 2D/3D rendering support"
+
+[workspace.dependencies]
+# Graphics
+wgpu = "23"
+winit = "0.30"
+
+# Math
+glam = { version = "0.29", features = ["serde"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+
+# Async
+pollster = "0.4"
+futures = "0.3"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# UI (for editor)
+egui = "0.29"
+egui-wgpu = "0.29"
+egui-winit = "0.29"
+
+# Asset handling
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+
+# Font rendering
+fontdue = "0.9"
+
+# Error handling
+thiserror = "2"
+anyhow = "1"
+
+# CLI
+clap = { version = "4", features = ["derive", "env", "color"] }
+dialoguer = "0.11"
+console = "0.15"
+indicatif = "0.17"
+
+# Internal crates
+je-engine = { path = "crates/je-engine" }
+je-editor = { path = "crates/je-editor" }
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+

@@ -1,0 +1,45 @@
+[package]
+name = "je-editor"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Visual editor for the JE Game Engine"
+
+[[bin]]
+name = "je-editor"
+path = "src/main.rs"
+
+[dependencies]
+je-engine = { workspace = true, features = ["editor-support", "windowed"] }
+
+# Graphics & Windowing
+wgpu.workspace = true
+winit.workspace = true
+
+# UI
+egui.workspace = true
+egui-wgpu.workspace = true
+egui-winit.workspace = true
+
+# Core
+glam.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+thiserror.workspace = true
+anyhow.workspace = true
+pollster.workspace = true
+
+# File dialogs
+rfd = "0.15"
+
+# Hot reload / file watching
+notify = "7"
+
+[dev-dependencies]
+pretty_assertions = "1"
+
+

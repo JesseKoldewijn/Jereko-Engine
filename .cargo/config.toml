@@ -1,0 +1,50 @@
+# Cargo configuration for JE Game Engine
+
+[alias]
+# Quick build commands
+b = "build"
+r = "run"
+t = "test"
+c = "check"
+
+# Run the editor
+editor = "run -p je-editor"
+
+# Run the CLI
+cli = "run -p je-cli --"
+
+# Build for web
+build-web = "build --target wasm32-unknown-unknown --release"
+
+# Build all targets
+build-all = "build --all-targets"
+
+[target.wasm32-unknown-unknown]
+# Required for WebGPU support
+rustflags = ["--cfg", "web_sys_unstable_apis"]
+
+[target.x86_64-unknown-linux-gnu]
+# Linux-specific flags
+rustflags = ["-C", "link-arg=-fuse-ld=lld"]
+
+[target.x86_64-pc-windows-msvc]
+# Windows-specific flags
+rustflags = []
+
+# [build]
+# jobs is auto-detected by cargo
+
+[env]
+# Enable backtraces in debug mode
+RUST_BACKTRACE = { value = "1", force = false }
+
+[profile.dev.package."*"]
+# Optimize dependencies even in dev mode for faster runtime
+opt-level = 3
+
+[profile.release]
+# Link-time optimization for smaller binaries
+lto = "thin"
+# Single codegen unit for better optimization
+codegen-units = 1
+

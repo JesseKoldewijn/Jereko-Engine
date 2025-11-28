@@ -1,0 +1,14 @@
+# Build artifacts
+/target/
+/build/
+/dist/
+
+# IDE
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+
+

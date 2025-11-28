@@ -1,0 +1,26 @@
+[package]
+name = "demo-game"
+version = "0.1.0"
+edition = "2024"
+description = "A demo game showcasing the JE Game Engine"
+publish = false
+
+[[bin]]
+name = "demo-game"
+path = "src/main.rs"
+
+[dependencies]
+je-engine = { path = "../../crates/je-engine", features = ["windowed", "renderer-2d", "renderer-3d"] }
+
+# Math
+glam = "0.29"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Random for demo effects
+rand = "0.8"
+
+
+

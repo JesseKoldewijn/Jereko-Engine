@@ -1,0 +1,58 @@
+[package]
+name = "je-engine"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Core game engine library with cross-platform 2D/3D rendering"
+
+[features]
+default = ["renderer-2d", "renderer-3d", "windowed"]
+renderer-2d = []
+renderer-3d = []
+windowed = ["dep:winit"]
+editor-support = []
+headless = []
+fsr = []
+
+[dependencies]
+wgpu.workspace = true
+winit = { workspace = true, optional = true }
+glam.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+thiserror.workspace = true
+anyhow.workspace = true
+image.workspace = true
+pollster.workspace = true
+futures.workspace = true
+
+# Raw window handle for cross-platform windows
+raw-window-handle = "0.6"
+
+# Utility
+bytemuck = { version = "1.19", features = ["derive"] }
+parking_lot = "0.12"
+
+# Font rendering
+fontdue.workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+web-sys = { version = "0.3", features = [
+    "Window",
+    "Document", 
+    "Element",
+    "HtmlCanvasElement",
+    "console",
+] }
+console_error_panic_hook = "0.1"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+# Windows-specific for DX12 features if needed
+
+[dev-dependencies]
+pretty_assertions = "1"
+

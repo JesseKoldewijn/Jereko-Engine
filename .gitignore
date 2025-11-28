@@ -1,0 +1,35 @@
+# Build artifacts
+/target/
+/build/
+/dist/
+
+# IDE and editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+
+# Lock files (keep Cargo.lock for binaries)
+# Cargo.lock is tracked for reproducible builds
+
+# WASM build output
+/web/pkg/
+
+# Local configuration overrides
+.env.local
+*.local.toml
+
+
+

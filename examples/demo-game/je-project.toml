@@ -1,0 +1,28 @@
+# JE Game Engine Project Configuration
+# This file is used by the `je` CLI tool
+
+name = "demo-game"
+version = "0.1.0"
+engine_version = "0.1.0"
+description = "A demo game showcasing the JE Game Engine features"
+
+[authors]
+names = ["JE Engine Team"]
+
+[build]
+targets = ["windows", "linux", "web"]
+output_dir = "build"
+optimize_size = false
+
+[graphics]
+window_width = 1280
+window_height = 720
+vsync = true
+upscaler = "auto"
+
+[features]
+renderer_2d = true
+renderer_3d = true
+
+
+
